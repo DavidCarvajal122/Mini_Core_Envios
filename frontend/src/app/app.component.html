@@ -1,0 +1,115 @@
+<header class="encabezado">
+  <div class="contenedor">
+    <p class="etiqueta">-</p>
+    <h1>Envíos</h1>
+    <p>
+      Consulta el costo en cada repartidor dentro de un rango
+      de fechas.
+    </p>
+  </div>
+</header>
+
+<main class="contenedor contenido">
+  <section class="tarjeta">
+    <h2>Filtrar envíos</h2>
+
+    <form
+      class="formulario"
+      [formGroup]="formulario"
+      (ngSubmit)="buscar()"
+    >
+      <label>
+        Fecha inicio
+        <input type="date" formControlName="fechaInicio">
+      </label>
+
+      <label>
+        Fecha fin
+        <input type="date" formControlName="fechaFin">
+      </label>
+
+      <button type="submit" [disabled]="cargando">
+        {{ cargando ? 'Calculando...' : 'Calcular costos' }}
+      </button>
+    </form>
+
+    @if (mensajeError) {
+      <p class="error">{{ mensajeError }}</p>
+    }
+  </section>
+
+  @if (resultados.length > 0) {
+    <section class="tarjeta tabla-contenedor">
+      <div class="titulo-tabla">
+        <div>
+          <h2>Resultado por repartidor</h2>
+          <p>
+            El costo se calcula individualmente por envío según la tarifa
+            de su zona.
+          </p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Repartidor</th>
+            <th>Envíos</th>
+            <th>Total kg</th>
+            <th>Zona y tarifa aplicada</th>
+            <th>Costo total</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (item of resultados; track item.idRepartidor) {
+            <tr>
+              <td>
+                <strong>{{ item.repartidor }}</strong>
+              </td>
+
+              <td>{{ item.cantidadEnvios }}</td>
+
+              <td>
+                {{
+                  item.cantidadEnvios > 0
+                    ? (item.totalKg | number:'1.2-2') + ' kg'
+                    : '—'
+                }}
+              </td>
+
+              <td>
+                @if (item.zonas.length > 0) {
+                  <div class="zonas">
+                    @for (zona of item.zonas; track zona.nombre) {
+                      <span class="zona">
+                        {{ zona.nombre }}:
+                        {{ zona.tarifaPorKg | currency:'USD' }}/kg
+                        · {{ zona.totalKg | number:'1.2-2' }} kg
+                        · subtotal {{ zona.subtotal | currency:'USD' }}
+                      </span>
+                    }
+                  </div>
+                } @else {
+                  <span>—</span>
+                }
+              </td>
+
+              <td class="costo">
+                {{
+                  item.cantidadEnvios > 0
+                    ? (item.costoTotal | currency:'USD')
+                    : 'No aplica'
+                }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  } @else if (consultaRealizada && !cargando && !mensajeError) {
+    <section class="tarjeta vacio">
+      No existen repartidores o envíos para mostrar.
+    </section>
+  }
+</main>
