@@ -38,7 +38,8 @@ https://youtu.be/eAQOKkhwFM8?si=7_YeuFSfb_jmlg_A
 
 ## Proyecto desplegado
 
-
+Backend (Tiene una consulta): https://mini-core-envios-api.onrender.com/api/envios/resumen?fechaInicio=2025-05-01&fechaFin=2025-05-31
+Frontend: https://mini-core-envios.netlify.app/
 
 ## Contacto
 
