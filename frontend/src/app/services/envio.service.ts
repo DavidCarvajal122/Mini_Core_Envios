@@ -9,7 +9,10 @@ import { RespuestaResumen } from '../models/resumen-envio';
 export class EnvioService {
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'http://localhost:3000/api/envios';
+  //private readonly apiUrl = 'http://localhost:3000/api/envios';
+
+  private readonly apiUrl =
+  'https://mini-core-envios-api.onrender.com/api/envios';
 
   obtenerResumen(
     fechaInicio: string,
